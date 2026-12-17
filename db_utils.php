@@ -77,6 +77,21 @@
                 return false;
             }
         }
+        //poslecu u sesiju iz ove metode ubacivati korisnikove podatke
+        public function getUserByUsername($username){
+            try{
+                $sql_existing_user = "SELECT * FROM " . TBL_USERS . " WHERE " . COL_USERS_USERNAME . "=:username";
+                $st = $this->conn->prepare($sql_existing_user);
+
+                $st->bindValue(":username", $username, PDO::PARAM_STR);
+                $st->execute();
+                //vraca asocijativni niz ovo usera
+                return $st->fetch(PDO::FETCH_ASSOC);
+            }catch(PDOException $ex){
+                echo $ex->getMessage();
+                return false;
+            }
+        }
 
 
     }
