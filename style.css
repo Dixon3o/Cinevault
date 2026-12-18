@@ -1,0 +1,83 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    /*Ovde sam stavio box sizing cisto da mi padding ne prosiruje kutiju
+    tj padding + 100% moze da ispadne iz kutije, tj box sizing
+    u sto posto sirine ukljucuje padding i border*/
+    box-sizing: border-box;
+    font-family: "Poppins", serif;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /*ovde sam obezbedio da najmanja visina ekrana bude 100vh i da se prosiruje ako sadrzaj ne stane*/
+    min-height: 100vh;
+    background: linear-gradient(160deg, #000000 30%, #0b2e13 85%, #165e2d 100%);
+    color: #333;
+}
+
+.container{
+    margin: 0 15px;
+}
+
+.form-box{
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    background-color: #0d2215;
+    color: #fff;
+    border: 1px solid whitesmoke;
+    border-radius: 10px;
+    display: none;
+}
+
+.form-box.active{
+    display: block;
+}
+
+h2{
+    font-size: 34px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input{
+    width: 100%;
+    padding: 12px;
+    background: #eee;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+button{
+    width: 100%;
+    padding: 12px;
+    background: #7494ec;
+    border-radius: 6px;
+    border: none;
+    color: #fff;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+button:hover{
+    background: #6884d3;
+}
+p{
+    font-size: 14.5px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+p a{
+    color: #7494ec;
+    text-decoration: none;
+}
