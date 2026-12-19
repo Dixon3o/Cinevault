@@ -37,6 +37,44 @@
             return $res;
         }
 
+        public function getAllGenres(){
+            $res = array();
+            $sql = "SELECT * FROM " . TBL_GENRE;
+            try{
+                $query_res = $this->conn->query($sql);
+                foreach($query_res as $qu){
+                    $res[] = $qu;
+                }
+            }catch(PDOException $ex){
+                echo $ex->getMessage();
+            }
+            return $res;
+        }
+
+        public function insertMovie($genre_id, $name, $director, $year, $poster, $desc){
+
+            try{
+                $sql_insert = "INSERT INTO " . TBL_MOVIE . " (" . COL_MOVIE_GENRE_ID . ","
+                                                                . COL_MOVIE_NAME . ","
+                                                                . COL_MOVIE_DIRECTOR . ","
+                                                                . COL_MOVIE_YEAR . ","
+                                                                . COL_MOVIE_POSTER . ","
+                                                                . COL_MOVIE_DESCRIPTION . ")"
+                            ." VALUES (:genre_id, :name, :director, :year, :poster, :description)";
+            $st = $this->conn->prepare($sql_insert);
+                $st->bindValue(":genre_id", $genre_id, PDO::PARAM_INT);
+                $st->bindValue(":name", $name, PDO::PARAM_STR);
+                $st->bindValue(":director", $director, PDO::PARAM_STR);
+                $st->bindValue(":year", $year, PDO::PARAM_INT);
+                $st->bindValue(":poster", $poster, PDO::PARAM_STR);
+                $st->bindValue(":description", $desc, PDO::PARAM_STR);
+                $st->execute();
+                return true;
+            }catch(PDOException $ex){
+                return false;
+            }
+        }
+
         public function insertUser($username, $password, $email){
             try{
 
