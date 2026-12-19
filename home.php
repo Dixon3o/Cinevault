@@ -28,15 +28,18 @@ if(isset($_POST["logout"])){
 <body>
     <div class="container">
         <div class="header">
-            <form type="submit" class="search">
+            <form method="get" class="search">
                 <button type="submit" class="searchBtn">
                     <img src="images/search.svg" class="searchPic" alt="Search">
                 </button>
-                <input type="search" class="searchInput">
+                <input type="search" class="searchInput" name="movieSearch">
             </form>
             <form method="post">
                 <button type="submit" name="logout">Logout</button>
             </form>
+        </div>
+        <div class="welcome">
+            <h1>Welcome to the Cinevault, <?php echo htmlspecialchars($_SESSION["username"]) ?>!</h1>
         </div>
     </div> 
 
