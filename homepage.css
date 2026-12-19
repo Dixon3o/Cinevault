@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", serif;
+}
+
+body{
+    min-height: 100vh;
+    background: linear-gradient(160deg, #000000 30%, #0b2e13 85%, #165e2d 100%);
+    color: #333;
+}
+
+.header{
+    height: 60px;
+    width: 100%;
+    background-color: rgb(27, 26, 26);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button{
+    width: 80px;
+    padding: 8px;
+    background: #7494ec;
+    border-radius: 6px;
+    border: none;
+    color: #fff;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+button:hover{
+    background: #6884d3;
+}
+
+.search{
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    margin-right: 20px;
+}
+
+.searchInput{
+    background-color: rgb(226, 232, 240);
+    border-radius: 9999px;
+    width: 450px;
+    padding: 5px;
+    border: none;            
+    outline: none;           
+    appearance: none;
+}
+
+.searchBtn{
+    width: 40px;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    background: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.searchBtn:hover{
+    background: none;
+}
+
+.searchPic{
+    filter: brightness(0) invert(1);
+    width: 25px;
+    height: 25px;
+    display: block;
+    
+}
