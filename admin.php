@@ -1,0 +1,84 @@
+<?php
+
+require_once("db_utils.php");
+require_once("constants.php");
+session_start();
+$db = new Database();
+
+if(!isset($_SESSION["user_id"])){
+    header("Location: index.php");
+    exit;
+}
+
+if(isset($_POST["logout"])){
+    session_destroy();
+    header("Location: index.php"); 
+    exit;
+}
+
+if(isset($_POST["goHome"])){
+    header("Location: home.php"); 
+    exit;
+}
+
+$genres = $db->getAllGenres();
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="admin.css">
+    <title>Cinevault</title>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <form method="post">
+                <button type="submit" name="goHome" class="homePageBtn">Homepage</button>
+            </form>
+            <form method="post">
+                <button type="submit" name="logout">Logout</button>
+            </form>
+        </div>
+        <div class="welcome">
+            <h1>Add a new movie, <?php echo htmlspecialchars($_SESSION["username"]) ?>!</h1>
+        </div>
+        <form action="" method="post" enctype="multipart/form-data" class="movieForm">
+            <input type="hidden" name="MAX_FILE_SIZE" value="2097152">
+
+            <label for="name">Movie name</label>
+            <input type="text" name="name" required>
+
+            <label for="genre_id">Genre</label>
+            <select name="genre_id" required>
+                <option value=""></option>
+                <?php
+                foreach ($genres as $g) {
+                    echo "<option value=\"{$g["genre_id"]}\">" . $g["name"] . "</option>";
+                }
+                ?>
+            </select>
+
+            <label for="director">Director</label>
+            <input type="text" name="director" required>
+
+            <label for="year">Release year</label>
+            <input type="number" name="year" required>
+
+            <label for="poster">Poster</label>
+            <input type="file" name="poster" required>
+
+            <label for="description">Description</label>
+            <textarea name="description" rows="5" required></textarea>
+
+            <button type="submit" name="addMovie" class="submitBtn">Add movie</button>
+        </form>
+    </div> 
+
+    
+
+</body>
+</html>

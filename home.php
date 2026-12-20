@@ -41,6 +41,7 @@ if(isset($_POST["logout"])){
         <div class="welcome">
             <h1>Welcome to the Cinevault, <?php echo htmlspecialchars($_SESSION["username"]) ?>!</h1>
         </div>
+        
     </div> 
 
 

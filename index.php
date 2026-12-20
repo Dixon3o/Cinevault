@@ -78,7 +78,14 @@ if(isset($_POST["login"])){
             $_SESSION["user_id"] = $niz["user_id"];
             $_SESSION["username"] = $niz["username"];
             $_SESSION["role_id"] = $niz["role_id"];
-            header("Location: home.php");
+            if($niz["role_id"] == 2){
+                header("Location: admin.php");
+                exit;
+            }else{
+                header("Location: home.php");
+                exit;
+            }
+            
             exit;
         }else{
             $errors["notlogged"] = "Not valid username or password!";
