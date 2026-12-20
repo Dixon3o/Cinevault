@@ -76,6 +76,41 @@ $genres = $db->getAllGenres();
 
             <button type="submit" name="addMovie" class="submitBtn">Add movie</button>
         </form>
+        <?php
+            if(isset($_POST["addMovie"])){
+                processForm($db);
+            }
+
+            function processForm($db){
+
+                if( isset($_FILES["poster"]) and $_FILES["poster"]["error"] == UPLOAD_ERR_OK ){
+                    if ( $_FILES["poster"]["type"] != "image/jpeg" && $_FILES["poster"]["type"] != "image/png" && $_FILES["poster"]["type"] != "image/webp" ) {
+                        echo "<p>JPG, PNG or WEBP posters only, thanks!</p>";
+                    } elseif ( !move_uploaded_file( $_FILES["poster"]["tmp_name"], "uploads/" . basename( $_FILES["poster"]["name"] ) ) ) {
+                        echo "<p>Sorry, there was a problem uploading that poster.</p>" . $_FILES["poster"]["error"] ;
+                    } else {
+                        $db->insertMovie((int)$_POST["genre_id"], $_POST["name"], $_POST["director"], $_POST["year"], basename($_FILES["poster"]["name"]), $_POST["description"]);
+                    }
+                } else {
+                  switch( $_FILES["poster"]["error"] ) {
+                    case UPLOAD_ERR_INI_SIZE:
+                      $message = "The photo is larger than the server allows.";
+                      break;
+                    case UPLOAD_ERR_FORM_SIZE:
+                      $message = "The photo is larger than the script allows.";
+                      break;
+                    case UPLOAD_ERR_NO_FILE:
+                      $message = "No file was uploaded. Make sure you choose a file to upload.";
+                      break;
+                    default:
+                      $message = "Please contact your server administrator for help.";
+                }
+                echo "<p>Sorry, there was a problem uploading that photo. $message</p>";
+                }
+                    
+            }
+            
+        ?>
     </div> 
 
     
