@@ -37,7 +37,7 @@ $genres = $db->getAllGenres();
     <div class="container">
         <div class="header">
             <form method="post">
-                <button type="submit" name="goHome" class="homePageBtn">Homepage</button>
+                <button type="submit" name="goHome" class="homePageBtn">Home</button>
             </form>
             <form method="post">
                 <button type="submit" name="logout">Logout</button>

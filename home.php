@@ -16,6 +16,11 @@ if(isset($_POST["logout"])){
     exit;
 }
 
+if(isset($_GET["adminPage"])){
+    header("Location: admin.php");
+    exit;
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -28,7 +33,15 @@ if(isset($_POST["logout"])){
 <body>
     <div class="container">
         <div class="header">
+            <?php
+                if(isset($_SESSION["role_id"]) && $_SESSION["role_id"] === 2){
+                    echo "<form method=\"get\">";
+                    echo "<button type=\"submit\" name=\"adminPage\" class=\"adminBtn\">" . "Admin" . "</button>";
+                    echo "</form>";
+                }
+            ?>
             <form method="get" class="search">
+                
                 <button type="submit" class="searchBtn">
                     <img src="images/search.svg" class="searchPic" alt="Search">
                 </button>
