@@ -124,22 +124,16 @@ $genres = $db->getAllGenres();
             }
             if(isset($_SESSION["message"])){
                 echo "<p>" . htmlspecialchars($_SESSION["message"]) . "</p>";
-                unset($_SESSION["message"]);
             }elseif(isset($_SESSION["error"])){
                 echo "<p>" . htmlspecialchars($_SESSION["error"]) . "</p>";
-                unset($_SESSION["error"]);
             }elseif(isset($_SESSION["sizeError"])){
                 echo "<p>" . htmlspecialchars($_SESSION["sizeError"]) . "</p>";
-                unset($_SESSION["sizeError"]);
             }elseif(isset($_SESSION["sizeError2"])){
                 echo "<p>" . htmlspecialchars($_SESSION["sizeError2"]) . "</p>";
-                unset($_SESSION["sizeError2"]);
             }elseif(isset($_SESSION["noFileError"])){
                 echo "<p>" . htmlspecialchars($_SESSION["noFileError"]) . "</p>";
-                unset($_SESSION["noFileError"]);
             }elseif(isset($_SESSION["otherError"])){
                 echo "<p>" . htmlspecialchars($_SESSION["otherError"]) . "</p>";
-                unset($_SESSION["otherError"]);
             }
         ?>
     </div> 
