@@ -21,6 +21,11 @@ if(isset($_GET["adminPage"])){
     exit;
 }
 
+if(isset($_GET["watchlist"])){
+    header("Location: watchlist.php");
+    exit;
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -28,11 +33,27 @@ if(isset($_GET["adminPage"])){
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cinevault</title>
-    <link rel="stylesheet" href="homepage.css">
+    <!-- Ovde sam iz nekog razlog morao ?v=2 jer nece u real time da se ucita css... -->
+    <link rel="stylesheet" href="css/homepage.css?v=2">
 </head>
 <body>
     <div class="container">
         <div class="header">
+            <form method="get" class="watchlist">
+                <button type="submit" name="watchlist" class="watchlistBtn">
+                    <span class="watchlistIcon">+</span>
+                    <span> Watchlist </span>
+                </button>
+            </form>
+            <form method="get" class="search">
+                <button type="submit" class="searchBtn">
+                    <img src="images/search.svg" class="searchPic" alt="Search">
+                </button>
+                <input type="search" class="searchInput" name="movieSearch">
+            </form>
+            <form method="post">
+                <button type="submit" name="logout" class="logoutBtn">Logout</button>
+            </form>
             <?php
                 if(isset($_SESSION["role_id"]) && $_SESSION["role_id"] === 2){
                     echo "<form method=\"get\">";
@@ -40,25 +61,10 @@ if(isset($_GET["adminPage"])){
                     echo "</form>";
                 }
             ?>
-            <form method="get" class="search">
-                
-                <button type="submit" class="searchBtn">
-                    <img src="images/search.svg" class="searchPic" alt="Search">
-                </button>
-                <input type="search" class="searchInput" name="movieSearch">
-            </form>
-            <form method="post">
-                <button type="submit" name="logout">Logout</button>
-            </form>
         </div>
         <div class="welcome">
             <h1>Welcome to the Cinevault, <?php echo htmlspecialchars($_SESSION["username"]) ?>!</h1>
         </div>
-        
     </div> 
-
-
-
-    
 </body>
 </html>

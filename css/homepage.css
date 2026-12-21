@@ -49,6 +49,7 @@ button:hover{
     display: grid;
     grid-template-columns: 40px 1fr;
     margin-right: 20px;
+    margin-bottom: 2px;
 }
 
 .searchInput{
@@ -83,4 +84,43 @@ button:hover{
     height: 25px;
     display: block;
     
+}
+
+.watchlistBtn {
+    width: auto;
+    height: 40px;
+    background: none;
+    border: none;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 1px;
+    margin-right: 3px;
+}
+
+.watchlistBtn:hover {
+    background: #313030;
+}
+
+.watchlistIcon {
+    width: 17px;
+    height: 17px;
+    background: white;
+    color: #1b1a1a;
+    border-radius: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 1px;
+}
+
+.adminBtn{
+    margin-left: 18px;
 }
