@@ -80,3 +80,10 @@ label{
     color: black;
     background-color: #fff;
 }
+
+p{
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
