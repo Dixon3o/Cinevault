@@ -33,7 +33,7 @@ if(isset($_GET["watchlistBtn"])){
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cinevault</title>
-    <link rel="stylesheet" href="css/watchlist">
+    <link rel="stylesheet" href="css/watchlist.css">
 </head>
 <body>
     <div class="container">
