@@ -124,3 +124,15 @@ button:hover{
 .adminBtn{
     margin-left: 18px;
 }
+
+div.vault {
+    margin: 5px;
+    border: 1px solid #ccc;
+    float: left;
+    width: 170px;
+}
+  
+div.vault img {
+    width: 100%;
+    height: 240px;
+}

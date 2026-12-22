@@ -26,6 +26,8 @@ if(isset($_GET["watchlist"])){
     exit;
 }
 
+$movies = $db->getAllMovies();
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -65,6 +67,21 @@ if(isset($_GET["watchlist"])){
         <div class="welcome">
             <h1>Welcome to the Cinevault, <?php echo htmlspecialchars($_SESSION["username"]) ?>!</h1>
         </div>
+        <?php
+        $search = "";
+        if(isset($_GET["movieSearch"])){
+            $search = $_GET["movieSearch"];
+        }
+        foreach($movies as $movie){
+            if($search == "" || strstr($movie["name"], $search)){
+                echo "<a href=\"?movies={$movie["name"]}\">";
+                echo "<div class=\"vault\">";
+                echo "<img src=\"uploads/{$movie["poster"]}\">";
+                echo "</div>";
+                echo "</a>";
+            }
+        }
+        ?>
     </div> 
 </body>
 </html>
