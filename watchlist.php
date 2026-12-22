@@ -26,6 +26,17 @@ if(isset($_GET["watchlistBtn"])){
     exit;
 }
 
+$movies = $db->getWatchlist(htmlspecialchars($_SESSION["user_id"]));
+
+if(isset($_POST["removeFromWatchlist"])){
+    $user_id = $_SESSION["user_id"];
+    $movie_id = $_POST["movie_id"];
+    $db->removeFromWatchlist($user_id, $movie_id);
+    header("Location: watchlist.php");
+    exit;
+}
+
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -64,6 +75,29 @@ if(isset($_GET["watchlistBtn"])){
         <div class="welcome">
             <h1>This is your list, <?php echo htmlspecialchars($_SESSION["username"]) ?>!</h1>
         </div>
+        <?php
+        $search = "";
+        if(isset($_GET["movieSearch"])){
+            $search = strtolower($_GET["movieSearch"]);
+        }
+        foreach($movies as $movie){
+            if($search == "" || strstr(strtolower($movie["name"]), $search)){
+                echo "<div class=\"movieDiv\">";
+                echo "<a href=\"?movies={$movie["name"]}\">";
+                echo "<div class=\"vault\">";
+                echo "<img src=\"uploads/{$movie["poster"]}\" alt=\"Movie poster\">";
+                echo "<form method=\"post\" class=\"minusSvgDiv\">";
+                echo "<input type=\"hidden\" name=\"movie_id\" value=\"" . $movie["movie_id"] . "\">";
+                echo "<button type=\"submit\" name=\"removeFromWatchlist\">";
+                echo "<img src=\"images/minus.svg\" class=\"minusSvg\" alt=\"Remove to watchlist\">";
+                echo "</button>";
+                echo "</form>";
+                echo "</div>";
+                echo "</a>";
+                echo "</div>";
+            }
+        }
+        ?>
     </div> 
 </body>
 </html>
