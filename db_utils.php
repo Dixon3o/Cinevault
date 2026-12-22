@@ -131,6 +131,24 @@
             }
         }
 
+        public function insertIntoWatchlist($username, $movieName){
+
+            try{
+
+                $sql_addToWatchlist = ("INSERT INTO " . TBL_WATCHLIST . " (" . COL_WATCHLIST_USER_ID . ", " . COL_WATCHLIST_MOVIE_ID . ") VALUES (:username, :movie)");
+                $st = $this->conn->prepare($sql_addToWatchlist);
+
+                $st->bindValue(":username", $username, PDO::PARAM_STR);
+                $st->bindValue(":movie", $movieName, PDO::PARAM_STR);
+                $st->execute();
+                return true;
+            }catch(PDOException $ex){
+                echo $ex->getMessage();
+                return false;
+            }
+
+        }
+
 
     }
 

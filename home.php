@@ -28,6 +28,14 @@ if(isset($_GET["watchlist"])){
 
 $movies = $db->getAllMovies();
 
+if(isset($_POST["addToWatchlist"])){
+    $user_id = $_SESSION["user_id"];
+    $movie_id = $_POST["movie_id"];
+    $db->insertIntoWatchlist($user_id, $movie_id);
+    header("Location: home.php");
+    exit;
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -36,7 +44,7 @@ $movies = $db->getAllMovies();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cinevault</title>
     <!-- Ovde sam iz nekog razlog morao ?v=2 jer nece u real time da se ucita css... -->
-    <link rel="stylesheet" href="css/homepage.css">
+    <link rel="stylesheet" href="css/homepage?v=2.css">
 </head>
 <body>
     <div class="container">
@@ -70,14 +78,20 @@ $movies = $db->getAllMovies();
         <?php
         $search = "";
         if(isset($_GET["movieSearch"])){
-            $search = $_GET["movieSearch"];
+            $search = strtolower($_GET["movieSearch"]);
         }
         foreach($movies as $movie){
-            if($search == "" || strstr($movie["name"], $search)){
+            if($search == "" || strstr(strtolower($movie["name"]), $search)){
                 echo "<div class=\"movieDiv\">";
                 echo "<a href=\"?movies={$movie["name"]}\">";
                 echo "<div class=\"vault\">";
-                echo "<img src=\"uploads/{$movie["poster"]}\">";
+                echo "<img src=\"uploads/{$movie["poster"]}\" alt=\"Movie poster\">";
+                echo "<form method=\"post\" class=\"plusSvgDiv\">";
+                echo "<input type=\"hidden\" name=\"movie_id\" value=\"" . $movie["movie_id"] . "\">";
+                echo "<button type=\"submit\" name=\"addToWatchlist\">";
+                echo "<img src=\"images/plus.svg\" class=\"plusSvg\" alt=\"Add to watchlist\">";
+                echo "</button>";
+                echo "</form>";
                 echo "</div>";
                 echo "</a>";
                 echo "</div>";
