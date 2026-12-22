@@ -36,7 +36,7 @@ $movies = $db->getAllMovies();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cinevault</title>
     <!-- Ovde sam iz nekog razlog morao ?v=2 jer nece u real time da se ucita css... -->
-    <link rel="stylesheet" href="css/homepage.css?v=2">
+    <link rel="stylesheet" href="css/homepage.css">
 </head>
 <body>
     <div class="container">
@@ -74,11 +74,13 @@ $movies = $db->getAllMovies();
         }
         foreach($movies as $movie){
             if($search == "" || strstr($movie["name"], $search)){
+                echo "<div class=\"movieDiv\">";
                 echo "<a href=\"?movies={$movie["name"]}\">";
                 echo "<div class=\"vault\">";
                 echo "<img src=\"uploads/{$movie["poster"]}\">";
                 echo "</div>";
                 echo "</a>";
+                echo "</div>";
             }
         }
         ?>

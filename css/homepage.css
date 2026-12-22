@@ -126,13 +126,20 @@ button:hover{
 }
 
 div.vault {
-    margin: 5px;
+    margin-top: 15px;
+    margin-left: 15px;
     border: 1px solid #ccc;
     float: left;
-    width: 170px;
+    width: 180px;
 }
   
 div.vault img {
+    display: block;
     width: 100%;
-    height: 240px;
+    height: 270px;
+    object-fit: cover;
+}
+
+.movieDiv{
+    margin-left: 70px;
 }
