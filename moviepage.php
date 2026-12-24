@@ -72,11 +72,11 @@ if(isset($_GET["movie_id"])){
         <?php
             if(!empty($movie)){
                 echo "<div class=\"item\">";
-                echo "<img src=\"uploads/{$movie["poster"]}\" alt=\"movie image\">";                
-                echo "<h3>{$movie["name"]}</h3>";
-                echo "<p>Directed by {$movie["director"]} in {$movie["year"]} </p>";
+                echo "<img src=\"uploads/" . htmlspecialchars($movie["poster"]). "\" alt=\"Movie poster\">";                
+                echo "<h3>" . htmlspecialchars($movie["name"]) . "</h3>";
+                echo "<p>Directed by " . htmlspecialchars($movie["director"]) . " in " . htmlspecialchars($movie["year"]) . "</p>";
                 echo "<br>";
-                echo "<p>{$movie["description"]}</p>";
+                echo "<p>" . htmlspecialchars($movie["description"]) . "</p>";
                 echo "</div>"; 
             }
         ?>

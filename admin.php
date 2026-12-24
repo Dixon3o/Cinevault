@@ -21,6 +21,11 @@ if(isset($_POST["goHome"])){
     exit;
 }
 
+if($_SESSION["role_id"] != 2){
+    header("Location: home.php"); 
+    exit;
+}
+
 $genres = $db->getAllGenres();
 
 ?>
@@ -57,7 +62,7 @@ $genres = $db->getAllGenres();
                 <option value=""></option>
                 <?php
                 foreach ($genres as $g) {
-                    echo "<option value=\"{$g["genre_id"]}\">" . $g["name"] . "</option>";
+                    echo "<option value=\"{$g["genre_id"]}\">" . htmlspecialchars($g["name"]) . "</option>";
                 }
                 ?>
             </select>

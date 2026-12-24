@@ -82,9 +82,9 @@ if(isset($_POST["addToWatchlist"])){
         foreach($movies as $movie){
             if($search == "" || strstr(strtolower($movie["name"]), $search)){
                 echo "<div class=\"movieDiv\">";
-                echo "<a href=\"moviepage.php?movie_id={$movie["movie_id"]}\">";
+                echo "<a href=\"moviepage.php?movie_id=" . htmlspecialchars($movie["movie_id"]) . "\">";
                 echo "<div class=\"vault\">";
-                echo "<img src=\"uploads/{$movie["poster"]}\" alt=\"Movie poster\">";
+                echo "<img src=\"uploads/" . htmlspecialchars($movie["poster"]). "\" alt=\"Movie poster\">";                
                 echo "<form method=\"post\" class=\"plusSvgDiv\">";
                 echo "<input type=\"hidden\" name=\"movie_id\" value=\"" . $movie["movie_id"] . "\">";
                 echo "<button type=\"submit\" name=\"addToWatchlist\">";
