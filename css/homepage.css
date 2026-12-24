@@ -172,12 +172,14 @@ div.vault > img {
 /*ovo je za moviepage.php*/
 
 div.item {
+    margin-top: 15px;
     margin-left: 600px;
     width: 20%;
     text-align: center;
 }
 
-div.item img {
+div.item > img {
+    border: 1px solid white;
     width: 100%;
     height: auto;
 }
