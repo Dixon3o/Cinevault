@@ -18,7 +18,7 @@ if(!isset($_SESSION["user_id"])){
 }
 
 if(isset($_POST["logout"])){
-    setcookie("username", "", time() - 3600, "", "", false, true);
+    setcookie("username", "", time() - 3600, "/", "", false, true);
     session_destroy();
     header("Location: index.php"); 
     exit;
