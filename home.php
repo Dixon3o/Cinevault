@@ -5,16 +5,16 @@ require_once("constants.php");
 session_start();
 $db = new Database();
 
-if(isset($_COOKIE["username"])){
-    $username = $_COOKIE["username"];
-}else{
-    $username = $_SESSION["username"];
-    setcookie("username", $username, time() + 60 * 60 * 25 * 365, "/", "", false, true);
-}
-
 if(!isset($_SESSION["user_id"])){
     header("Location: index.php");
     exit;
+} 
+
+if(isset($_SESSION["username"])){
+    $username = $_SESSION["username"];
+    if(!isset($_COOKIE["username"]) || $_COOKIE["username"] !== $username){
+        setcookie("username", $username, time() + 60 * 60 * 24 * 365, "/", "", false, true);        
+    }
 }
 
 if(isset($_POST["logout"])){
