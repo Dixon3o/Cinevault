@@ -94,11 +94,11 @@ if(isset($_POST["login"])){
 }
 
 function outputError($errorCode) {
-		global $errors;
-		if (isset($errors[$errorCode])) {
-			echo '<div class="error">' . $errors[$errorCode] . '</div>';
-		}
+	global $errors;
+	if (isset($errors[$errorCode])) {
+		echo '<div class="error">' . $errors[$errorCode] . '</div>';
 	}
+}
 
 ?>
 <!DOCTYPE html>

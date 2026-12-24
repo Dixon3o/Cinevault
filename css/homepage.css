@@ -168,3 +168,20 @@ div.vault > img {
     background: #176f33;
     transform: scale(1.1);
 }
+
+/*ovo je za moviepage.php*/
+
+div.item {
+    margin-left: 600px;
+    width: 20%;
+    text-align: center;
+}
+
+div.item img {
+    width: 100%;
+    height: auto;
+}
+
+div.item p, h3{
+    color: white;
+}

@@ -43,8 +43,7 @@ if(isset($_POST["addToWatchlist"])){
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cinevault</title>
-    <!-- Ovde sam iz nekog razlog morao ?v=2 jer nece u real time da se ucita css... -->
-    <link rel="stylesheet" href="css/homepage?v=2.css">
+    <link rel="stylesheet" href="css/homepage.css">
 </head>
 <body>
     <div class="container">
@@ -83,7 +82,7 @@ if(isset($_POST["addToWatchlist"])){
         foreach($movies as $movie){
             if($search == "" || strstr(strtolower($movie["name"]), $search)){
                 echo "<div class=\"movieDiv\">";
-                echo "<a href=\"?movies={$movie["name"]}\">";
+                echo "<a href=\"moviepage.php?movie_id={$movie["movie_id"]}\">";
                 echo "<div class=\"vault\">";
                 echo "<img src=\"uploads/{$movie["poster"]}\" alt=\"Movie poster\">";
                 echo "<form method=\"post\" class=\"plusSvgDiv\">";
@@ -97,6 +96,7 @@ if(isset($_POST["addToWatchlist"])){
                 echo "</div>";
             }
         }
+
         ?>
     </div> 
 </body>
