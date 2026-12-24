@@ -5,12 +5,20 @@ require_once("constants.php");
 session_start();
 $db = new Database();
 
+if(isset($_COOKIE["username"])){
+    $username = $_COOKIE["username"];
+}else{
+    $username = $_SESSION["username"];
+    setcookie("username", $username, time() + 60 * 60 * 25 * 365, "/", "", false, true);
+}
+
 if(!isset($_SESSION["user_id"])){
     header("Location: index.php");
     exit;
 }
 
 if(isset($_POST["logout"])){
+    setcookie("username", "", time() - 3600, "", "", false, true);
     session_destroy();
     header("Location: index.php"); 
     exit;
@@ -36,6 +44,8 @@ if(isset($_POST["addToWatchlist"])){
     exit;
 }
 
+
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -51,7 +61,7 @@ if(isset($_POST["addToWatchlist"])){
             <form method="get" class="watchlist">
                 <button type="submit" name="watchlist" class="watchlistBtn">
                     <span class="watchlistIcon">+</span>
-                    <span> Watchlist </span>
+                    <span>Watchlist</span>
                 </button>
             </form>
             <form method="get" class="search">
@@ -72,7 +82,7 @@ if(isset($_POST["addToWatchlist"])){
             ?>
         </div>
         <div class="welcome">
-            <h1>Welcome to the Cinevault, <?php echo htmlspecialchars($_SESSION["username"]) ?>!</h1>
+            <h1>Welcome to the Cinevault, <?php echo htmlspecialchars($username) ?>!</h1>
         </div>
         <?php
         $search = "";

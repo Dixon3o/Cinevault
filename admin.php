@@ -88,12 +88,12 @@ $genres = $db->getAllGenres();
 
             function processForm($db){
 
-            unset($_SESSION["message"]); 
-            unset($_SESSION["error"]);
-            unset($_SESSION["sizeError"]); 
-            unset($_SESSION["sizeError2"]); 
-            unset($_SESSION["noFileError"]); 
-            unset($_SESSION["otherError"]);
+                unset($_SESSION["message"]); 
+                unset($_SESSION["error"]);
+                unset($_SESSION["sizeError"]); 
+                unset($_SESSION["sizeError2"]); 
+                unset($_SESSION["noFileError"]); 
+                unset($_SESSION["otherError"]);
 
                 if( isset($_FILES["poster"]) and $_FILES["poster"]["error"] == UPLOAD_ERR_OK ){
                     if ( $_FILES["poster"]["type"] != "image/jpeg" && $_FILES["poster"]["type"] != "image/png" && $_FILES["poster"]["type"] != "image/webp" ) {
@@ -127,6 +127,7 @@ $genres = $db->getAllGenres();
                 exit;
                     
             }
+            
             if(isset($_SESSION["message"])){
                 echo "<p>" . htmlspecialchars($_SESSION["message"]) . "</p>";
             }elseif(isset($_SESSION["error"])){
@@ -140,6 +141,7 @@ $genres = $db->getAllGenres();
             }elseif(isset($_SESSION["otherError"])){
                 echo "<p>" . htmlspecialchars($_SESSION["otherError"]) . "</p>";
             }
+            
         ?>
     </div> 
 

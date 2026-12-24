@@ -52,7 +52,7 @@ if(isset($_POST["removeFromWatchlist"])){
             <form method="get" class="watchlist">
                 <button type="submit" name="watchlist" class="watchlistBtn">
                     <span class="watchlistIcon">+</span>
-                    <span> Watchlist </span>
+                    <span>Watchlist</span>
                 </button>
             </form>
             <form method="get" class="search">

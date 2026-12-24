@@ -55,7 +55,7 @@ if(isset($_GET["movie_id"])){
             <form method="get" class="watchlist">
                 <button type="submit" name="watchlist" class="watchlistBtn">
                     <span class="watchlistIcon">+</span>
-                    <span> Watchlist </span>
+                    <span>Watchlist</span>
                 </button>
             </form>
             <form method="post">
